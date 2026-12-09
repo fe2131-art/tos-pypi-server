@@ -1,0 +1,98 @@
+version: "3.8"
+
+services:
+  __APP_ID__:
+    # Official PyPI Server (pypiserver) image
+    # (pypiserver/pypiserver on Docker Hub, the
+    # project's own image), version-pinned to the
+    # v2.4.3 release for both amd64 and arm64
+    # (verified from the registry manifest list),
+    # not latest.
+    image: pypiserver/pypiserver:v2.4.3
+    container_name: __APP_ID__
+    restart: unless-stopped
+    volumes:
+      # /data/packages is the image's declared volume
+      # and the package directory: every uploaded
+      # Python package lives here. It is mounted on
+      # its own (instead of mounting all of /data) so
+      # the image's baked-in /data/gunicorn.conf.py
+      # stays in place and the declared volume does
+      # not shadow the TOS data folder.
+      - /Volume1/DockerAppData/__APP_ID__/data/packages:/data/packages
+      # /data/auth holds the generated upload password
+      # file (.password) and the .htpasswd file (see
+      # the entrypoint below). It is outside the
+      # package directory, so neither file is served
+      # over HTTP (verified live: 404). Mounting both
+      # folders keeps packages and the upload login
+      # across restarts and upgrades. Empty folders
+      # are safe: the wrapper creates the login on
+      # first start (verified live).
+      - /Volume1/DockerAppData/__APP_ID__/data/auth:/data/auth
+    # Package index / upload port only (8080 inside
+    # the container): the simple index, package
+    # downloads and uploads are all served here.
+    ports:
+      - "18165:8080"
+    environment:
+      - TZ=${TZ:-Asia/Shanghai}
+    # Upstream's default (no -P password file) makes
+    # every upload fail authentication: the auther
+    # always returns false, so nobody can ever upload
+    # (verified live: anonymous upload 401, bogus
+    # credentials 403), while listing and downloading
+    # need no login. Shipping a fixed password would
+    # ship a known credential, so this entrypoint
+    # wrapper replaces it: on first start it
+    # generates a random password, saves it as
+    # .password in the auth folder (mode 600) and
+    # creates the upload user "pypi" in
+    # /data/auth/.htpasswd with the image's own
+    # passlib (the .htpasswd hash file is mode 644
+    # so the unprivileged pypiserver user the image
+    # entrypoint drops to can read it). On later
+    # starts the existing .htpasswd is left
+    # untouched, so users added or changed by hand
+    # are preserved. Read .password and upload with
+    # user name "pypi" (for example twine upload
+    # --repository-url http://<NAS address>:18165/).
+    # Keep .password private and backed up with the
+    # data folder: anyone who can read it can upload
+    # packages. Then it execs the image's own
+    # entrypoint, which drops to the pypiserver user
+    # and starts the server with authentication
+    # required for uploads only (-a update).
+    entrypoint: ["sh", "-c", "if [ ! -s /data/auth/.htpasswd ]; then if [ ! -s /data/auth/.password ]; then head -c 18 /dev/urandom | od -An -tx1 | tr -d ' \\n' > /data/auth/.password && chmod 600 /data/auth/.password; fi; python3 -c \"from passlib.apache import HtpasswdFile; h=HtpasswdFile('/data/auth/.htpasswd', new=True); h.set_password('pypi', open('/data/auth/.password').read().strip()); h.save()\"; chmod 644 /data/auth/.htpasswd; fi; exec /entrypoint.sh run -p 8080 --server gunicorn -a update -P /data/auth/.htpasswd /data/packages"]
+    # Anyone who can reach the port can list and
+    # download packages without logging in; only
+    # uploading requires the generated password.
+    # Packages not found locally redirect to the
+    # public PyPI (upstream's default fallback), so
+    # pip may fetch public packages over the
+    # internet. The connection is plain HTTP and the
+    # upload password is sent unencrypted, so use it
+    # only on a trusted LAN and never expose it to
+    # the internet (see the .lang, disclosed in all
+    # 26 languages).
+    healthcheck:
+      # The image ships no healthcheck of its own, so
+      # the compose adds one: the upstream /health
+      # endpoint answers 200 "Ok" once the server is
+      # up. The image is Alpine-based and ships
+      # BusyBox wget (verified live). Proxy variables
+      # are unset first so the probe always goes
+      # directly to loopback even if the host
+      # environment defines a proxy. Verified live:
+      # exit 0 against the running server, exit 1
+      # against a wrong port.
+      test: ["CMD-SHELL", "unset http_proxy https_proxy HTTP_PROXY HTTPS_PROXY; wget -q -O /dev/null http://127.0.0.1:8080/health || exit 1"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 30s
+
+x-app-meta:
+  web:
+    port: 18165
+    protocol: http

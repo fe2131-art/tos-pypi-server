@@ -1,0 +1,137 @@
+# ============================================================
+# Multilingual file for the PyPI Server TOS 7 Docker application.
+# File name MUST be: pypi-server.lang
+# 26 languages per guide 8.5.1. Sections not translated are filled
+# with the English text (allowed by guide 9.2 / 8.5.3).
+# __PUBLISHER__ is replaced by tos_pipeline.py at build time.
+# ============================================================
+
+[zh-cn]
+name = "PyPI Server"
+auth = "__PUBLISHER__"
+descript = "PyPI Server 是面向您的 TerraMaster NAS 的私有 Python 软件包索引——上传您自己的软件包并用 pip 安装——全部在单个容器内。基于官方 pypiserver/pypiserver 容器镜像打包（zlib/libpng 和 MIT）。软件包保存在应用数据文件夹中，无需外部数据库。任何能访问该端口的人都可以无需登录列出和下载软件包，但上传需要用户名 pypi 以及首次启动时随机生成并保存在应用数据文件夹 .password 文件中的密码——请妥善保管该文件。本地找不到的软件包会重定向到公共 PyPI，因此 pip 可能会通过互联网获取公共软件包。连接为明文 HTTP：请仅在可信局域网中使用，切勿暴露到互联网。首次下载约 33 MB。"
+
+[zh-hk]
+name = "PyPI Server"
+auth = "__PUBLISHER__"
+descript = "PyPI Server 是面向您的 TerraMaster NAS 的私有 Python 軟件包索引——上載您自己的軟件包並用 pip 安裝——全部在單個容器內。基於官方 pypiserver/pypiserver 容器映像打包（zlib/libpng 和 MIT）。軟件包保存在應用程式資料夾中，無需外部資料庫。任何能存取該連接埠的人都可以無需登入列出和下載軟件包，但上載需要用戶名 pypi 以及首次啟動時隨機生成並保存在應用程式資料夾 .password 檔案中的密碼——請妥善保管該檔案。本地找不到的軟件包會重新導向到公共 PyPI，因此 pip 可能會透過網際網路取得公共軟件包。連線為明文 HTTP：請僅在可信區域網路中使用，切勿暴露到網際網路。首次下載約 33 MB。"
+
+[en-us]
+name = "PyPI Server"
+auth = "__PUBLISHER__"
+descript = "PyPI Server is a private Python package index for your TerraMaster NAS — upload your own packages and install them with pip — in a single container. Packaged from the official pypiserver/pypiserver container image (zlib/libpng and MIT). Packages stay in the app data folder; no external database is needed. Anyone who can reach the port can list and download packages without logging in, but uploading needs the user name pypi and the random password generated on first start and saved as .password in the app data folder — keep that file private. Packages not found locally redirect to the public PyPI, so pip may fetch public packages over the internet. Plain HTTP: trusted LAN only, never expose it to the internet. First download about 33 MB."
+
+[ko-kr]
+name = "PyPI Server"
+auth = "__PUBLISHER__"
+descript = "PyPI Server는 TerraMaster NAS를 위한 비공개 Python 패키지 인덱스로, 자신의 패키지를 업로드하고 pip으로 설치할 수 있으며 모두 단일 컨테이너에서 동작합니다. 공식 pypiserver/pypiserver 컨테이너 이미지(zlib/libpng 및 MIT)로 패키징되었습니다. 패키지는 앱 데이터 폴더에 저장되며 외부 데이터베이스가 필요하지 않습니다. 포트에 접근할 수 있는 누구나 로그인 없이 패키지를 나열하고 다운로드할 수 있지만, 업로드에는 사용자 이름 pypi와 첫 시작 시 무작위로 생성되어 앱 데이터 폴더의 .password 파일에 저장된 비밀번호가 필요합니다. 이 파일을 비공개로 유지하십시오. 로컬에서 찾을 수 없는 패키지는 공개 PyPI로 리디렉션되므로 pip이 인터넷에서 공개 패키지를 가져올 수 있습니다. 평문 HTTP이므로 신뢰할 수 있는 LAN에서만 사용하고 인터넷에 노출하지 마십시오. 첫 다운로드는 약 33 MB입니다."
+
+[ja-jp]
+name = "PyPI Server"
+auth = "__PUBLISHER__"
+descript = "PyPI Server は TerraMaster NAS 向けのプライベートな Python パッケージインデックスです。自分のパッケージをアップロードし、pip でインストールでき、すべて単一のコンテナで動作します。公式 pypiserver/pypiserver コンテナイメージ（zlib/libpng および MIT）でパッケージングされています。パッケージはアプリのデータフォルダに保存され、外部データベースは不要です。ポートに到達できる人は誰でもログインなしでパッケージの一覧とダウンロードができますが、アップロードにはユーザー名 pypi と、初回起動時にランダム生成されアプリのデータフォルダの .password ファイルに保存されたパスワードが必要です。そのファイルは非公開に保ってください。ローカルにないパッケージは公開 PyPI へリダイレクトされるため、pip がインターネット経由で公開パッケージを取得する場合があります。平文 HTTP のため、信頼できる LAN 内でのみ使用し、インターネットに公開しないでください。初回ダウンロードは約 33 MB です。"
+
+[de-de]
+name = "PyPI Server"
+auth = "__PUBLISHER__"
+descript = "PyPI Server ist ein privater Python-Paketindex für Ihr TerraMaster NAS — laden Sie Ihre eigenen Pakete hoch und installieren Sie sie mit pip — in einem einzigen Container. Gepackt aus dem offiziellen pypiserver/pypiserver-Container-Image (zlib/libpng und MIT). Pakete bleiben im App-Datenordner; keine externe Datenbank nötig. Jeder, der den Port erreichen kann, kann Pakete ohne Anmeldung auflisten und herunterladen, aber zum Hochladen brauchen Sie den Benutzernamen pypi und das beim ersten Start zufällig generierte Passwort, das als .password im App-Datenordner gespeichert wird — halten Sie diese Datei privat. Lokal nicht gefundene Pakete werden an das öffentliche PyPI weitergeleitet, sodass pip öffentliche Pakete über das Internet holen kann. Unverschlüsseltes HTTP: nur im vertrauenswürdigen LAN verwenden, niemals dem Internet aussetzen. Erster Download etwa 33 MB."
+
+[fr-fr]
+name = "PyPI Server"
+auth = "__PUBLISHER__"
+descript = "PyPI Server est un index privé de paquets Python pour votre NAS TerraMaster — téléversez vos propres paquets et installez-les avec pip — dans un seul conteneur. Packagé à partir de l'image de conteneur officielle pypiserver/pypiserver (zlib/libpng et MIT). Les paquets restent dans le dossier de données de l'application ; aucune base externe n'est requise. Toute personne pouvant atteindre le port peut lister et télécharger les paquets sans se connecter, mais le téléversement exige le nom d'utilisateur pypi et le mot de passe aléatoire généré au premier démarrage et enregistré sous le nom .password dans le dossier de données de l'application — gardez ce fichier privé. Les paquets introuvables localement sont redirigés vers le PyPI public, donc pip peut récupérer des paquets publics via Internet. HTTP en clair : réseau local de confiance uniquement, ne l'exposez jamais à Internet. Premier téléchargement d'environ 33 Mo."
+
+[it-it]
+name = "PyPI Server"
+auth = "__PUBLISHER__"
+descript = "PyPI Server è un indice privato di pacchetti Python per il tuo NAS TerraMaster: carica i tuoi pacchetti e installali con pip, in un singolo container. Pacchettizzato dall'immagine container ufficiale pypiserver/pypiserver (zlib/libpng e MIT). I pacchetti restano nella cartella dati dell'app; non serve un database esterno. Chiunque possa raggiungere la porta può elencare e scaricare pacchetti senza accedere, ma per caricare servono il nome utente pypi e la password casuale generata al primo avvio e salvata come .password nella cartella dati dell'app: tieni quel file privato. I pacchetti non trovati localmente vengono reindirizzati al PyPI pubblico, quindi pip può scaricare pacchetti pubblici da Internet. HTTP in chiaro: solo LAN fidata, non esporlo mai a Internet. Primo download circa 33 MB."
+
+[es-es]
+name = "PyPI Server"
+auth = "__PUBLISHER__"
+descript = "PyPI Server es un índice privado de paquetes Python para tu NAS TerraMaster: sube tus propios paquetes e instálalos con pip, en un solo contenedor. Empaquetado desde la imagen de contenedor oficial pypiserver/pypiserver (zlib/libpng y MIT). Los paquetes se quedan en la carpeta de datos de la app; no se necesita una base de datos externa. Cualquiera que pueda llegar al puerto puede listar y descargar paquetes sin iniciar sesión, pero para subir se necesita el nombre de usuario pypi y la contraseña aleatoria generada en el primer inicio y guardada como .password en la carpeta de datos de la app: mantén ese archivo privado. Los paquetes no encontrados localmente redirigen al PyPI público, así que pip puede obtener paquetes públicos por Internet. HTTP sin cifrar: solo en una LAN de confianza, nunca lo expongas a Internet. Primera descarga de unos 33 MB."
+
+[hu-hu]
+name = "PyPI Server"
+auth = "__PUBLISHER__"
+descript = "A PyPI Server egy privát Python-csomagindex a TerraMaster NAS-ához — töltse fel saját csomagjait, és telepítse őket pip-pel — egyetlen konténerben. A hivatalos pypiserver/pypiserver konténerképből csomagolva (zlib/libpng és MIT). A csomagok az alkalmazás adatmappájában maradnak; nincs szükség külső adatbázisra. Aki eléri a portot, bejelentkezés nélkül listázhatja és letöltheti a csomagokat, de a feltöltéshez a pypi felhasználónév és az első indításkor véletlenszerűen generált, az alkalmazás adatmappájában .password néven mentett jelszó kell — tartsa ezt a fájlt privátan. A helyben nem található csomagok a nyilvános PyPI-ra irányítódnak át, így a pip nyilvános csomagokat tölthet le az internetről. Titkosítatlan HTTP: csak megbízható LAN-on használja, soha ne tegye ki az internetnek. Az első letöltés körülbelül 33 MB."
+
+[pl-pl]
+name = "PyPI Server"
+auth = "__PUBLISHER__"
+descript = "PyPI Server to prywatny indeks pakietów Pythona dla Twojego NAS-a TerraMaster — przesyłaj własne pakiety i instaluj je pipem — w jednym kontenerze. Spakowane z oficjalnego obrazu kontenera pypiserver/pypiserver (zlib/libpng i MIT). Pakiety pozostają w folderze danych aplikacji; nie jest potrzebna zewnętrzna baza danych. Każdy, kto może połączyć się z portem, może bez logowania przeglądać i pobierać pakiety, ale przesyłanie wymaga nazwy użytkownika pypi i losowego hasła wygenerowanego przy pierwszym uruchomieniu i zapisanego jako .password w folderze danych aplikacji — chroń ten plik. Pakiety nieznalezione lokalnie przekierowują do publicznego PyPI, więc pip może pobierać publiczne pakiety z internetu. Zwykłe HTTP: tylko zaufana sieć LAN, nigdy nie wystawiaj na internet. Pierwsze pobranie około 33 MB."
+
+[tr-tr]
+name = "PyPI Server"
+auth = "__PUBLISHER__"
+descript = "PyPI Server, TerraMaster NAS'ınız için özel bir Python paket dizinidir — kendi paketlerinizi yükleyin ve pip ile kurun — tek bir kapsayıcıda. Resmi pypiserver/pypiserver kapsayıcı görüntüsünden paketlenmiştir (zlib/libpng ve MIT). Paketler uygulama veri klasöründe kalır; harici veritabanı gerekmez. Bağlantı noktasına ulaşabilen herkes oturum açmadan paketleri listeleyip indirebilir, ancak yükleme için pypi kullanıcı adı ve ilk başlatmada rastgele oluşturulup uygulama veri klasöründe .password olarak kaydedilen parola gerekir — bu dosyayı gizli tutun. Yerelde bulunamayan paketler genel PyPI'ya yönlendirilir, bu yüzden pip internetten genel paketler alabilir. Düz HTTP: yalnızca güvenilir LAN'da kullanın, asla internete açmayın. İlk indirme yaklaşık 33 MB."
+
+[ru-ru]
+name = "PyPI Server"
+auth = "__PUBLISHER__"
+descript = "PyPI Server — частный индекс пакетов Python для вашего NAS TerraMaster: загружайте свои пакеты и устанавливайте их через pip — в одном контейнере. Упаковано из официального образа контейнера pypiserver/pypiserver (zlib/libpng и MIT). Пакеты хранятся в папке данных приложения; внешняя база данных не нужна. Любой, кто может достичь порта, может просматривать и скачивать пакеты без входа, но для загрузки нужны имя пользователя pypi и случайный пароль, сгенерированный при первом запуске и сохранённый как .password в папке данных приложения, — храните этот файл в тайне. Пакеты, не найденные локально, перенаправляются на публичный PyPI, поэтому pip может получать публичные пакеты через интернет. Обычный HTTP: только доверенная локальная сеть, никогда не открывайте доступ из интернета. Первая загрузка около 33 МБ."
+
+[pt-pt]
+name = "PyPI Server"
+auth = "__PUBLISHER__"
+descript = "O PyPI Server é um índice privado de pacotes Python para o seu NAS TerraMaster — carregue os seus próprios pacotes e instale-os com o pip — num único contentor. Empacotado a partir da imagem de contentor oficial pypiserver/pypiserver (zlib/libpng e MIT). Os pacotes ficam na pasta de dados da aplicação; não é necessária uma base de dados externa. Qualquer pessoa que consiga alcançar a porta pode listar e descarregar pacotes sem iniciar sessão, mas o carregamento exige o nome de utilizador pypi e a palavra-passe aleatória gerada no primeiro arranque e guardada como .password na pasta de dados da aplicação — mantenha esse ficheiro privado. Os pacotes não encontrados localmente são redirecionados para o PyPI público, pelo que o pip pode obter pacotes públicos pela internet. HTTP simples: apenas numa LAN de confiança, nunca o exponha à internet. Primeira transferência de cerca de 33 MB."
+
+[cs-cz]
+name = "PyPI Server"
+auth = "__PUBLISHER__"
+descript = "PyPI Server je soukromý index balíčků Pythonu pro váš NAS TerraMaster — nahrávejte vlastní balíčky a instalujte je pomocí pip — v jediném kontejneru. Zabaleno z oficiálního obrazu kontejneru pypiserver/pypiserver (zlib/libpng a MIT). Balíčky zůstávají ve složce dat aplikace; externí databáze není potřeba. Každý, kdo dosáhne na port, může bez přihlášení balíčky vypisovat a stahovat, ale nahrávání vyžaduje uživatelské jméno pypi a náhodné heslo vygenerované při prvním spuštění a uložené jako .password ve složce dat aplikace — tento soubor chraňte. Balíčky nenalezené místně přesměrovávají na veřejné PyPI, takže pip může stahovat veřejné balíčky z internetu. Prosté HTTP: pouze důvěryhodná LAN, nikdy nevystavujte internetu. První stažení asi 33 MB."
+
+[da-dk]
+name = "PyPI Server"
+auth = "__PUBLISHER__"
+descript = "PyPI Server er et privat Python-pakkeindeks til din TerraMaster NAS — upload dine egne pakker og installér dem med pip — i en enkelt container. Pakket fra det officielle pypiserver/pypiserver-containerimage (zlib/libpng og MIT). Pakkerne bliver i appens datamappe; der er ikke brug for en ekstern database. Alle, der kan nå porten, kan liste og downloade pakker uden at logge ind, men upload kræver brugernavnet pypi og den tilfældige adgangskode, der genereres ved første start og gemmes som .password i appens datamappe — hold den fil privat. Pakker, der ikke findes lokalt, omdirigeres til det offentlige PyPI, så pip kan hente offentlige pakker over internettet. Almindelig HTTP: kun på et betroet LAN, udstil den aldrig på internettet. Første download cirka 33 MB."
+
+[nl-nl]
+name = "PyPI Server"
+auth = "__PUBLISHER__"
+descript = "PyPI Server is een privé-index van Python-pakketten voor uw TerraMaster NAS — upload uw eigen pakketten en installeer ze met pip — in één container. Verpakt vanuit de officiële pypiserver/pypiserver-containerimage (zlib/libpng en MIT). Pakketten blijven in de gegevensmap van de app; er is geen externe database nodig. Iedereen die de poort kan bereiken, kan pakketten zonder in te loggen weergeven en downloaden, maar uploaden vereist de gebruikersnaam pypi en het willekeurige wachtwoord dat bij de eerste start wordt gegenereerd en als .password in de gegevensmap van de app wordt opgeslagen — houd dat bestand privé. Pakketten die lokaal niet worden gevonden, verwijzen door naar de openbare PyPI, dus pip kan openbare pakketten via internet ophalen. Gewone HTTP: alleen op een vertrouwd LAN, stel het nooit bloot aan internet. Eerste download ongeveer 33 MB."
+
+[nb-no]
+name = "PyPI Server"
+auth = "__PUBLISHER__"
+descript = "PyPI Server er en privat Python-pakkeindeks for din TerraMaster NAS — last opp dine egne pakker og installer dem med pip — i én enkelt container. Pakket fra det offisielle pypiserver/pypiserver-containerbildet (zlib/libpng og MIT). Pakkene blir i appens datamappe; ingen ekstern database er nødvendig. Alle som kan nå porten, kan liste og laste ned pakker uten å logge inn, men opplasting krever brukernavnet pypi og det tilfeldige passordet som genereres ved første oppstart og lagres som .password i appens datamappe — hold den filen privat. Pakker som ikke finnes lokalt, omdirigeres til den offentlige PyPI, så pip kan hente offentlige pakker over internett. Vanlig HTTP: kun på et betrodd LAN, eksponer den aldri for internett. Første nedlasting omtrent 33 MB."
+
+[sv-se]
+name = "PyPI Server"
+auth = "__PUBLISHER__"
+descript = "PyPI Server är ett privat Python-paketindex för din TerraMaster NAS — ladda upp dina egna paket och installera dem med pip — i en enda container. Paketerat från den officiella pypiserver/pypiserver-containerbilden (zlib/libpng och MIT). Paketen stannar i appens datamapp; ingen extern databas behövs. Alla som kan nå porten kan lista och ladda ned paket utan att logga in, men uppladdning kräver användarnamnet pypi och det slumpmässiga lösenord som genereras vid första start och sparas som .password i appens datamapp — håll den filen privat. Paket som inte hittas lokalt omdirigeras till det offentliga PyPI, så pip kan hämta offentliga paket över internet. Vanlig HTTP: endast på ett betrott LAN, exponera den aldrig för internet. Första nedladdningen cirka 33 MB."
+
+[el-gr]
+name = "PyPI Server"
+auth = "__PUBLISHER__"
+descript = "Το PyPI Server είναι ένα ιδιωτικό ευρετήριο πακέτων Python για το TerraMaster NAS σας — ανεβάστε τα δικά σας πακέτα και εγκαταστήστε τα με pip — σε ένα μόνο κοντέινερ. Συσκευασμένο από την επίσημη εικόνα κοντέινερ pypiserver/pypiserver (zlib/libpng και MIT). Τα πακέτα παραμένουν στον φάκελο δεδομένων της εφαρμογής· δεν χρειάζεται εξωτερική βάση δεδομένων. Όποιος μπορεί να φτάσει στη θύρα μπορεί να παραθέσει και να κατεβάσει πακέτα χωρίς σύνδεση, αλλά το ανέβασμα απαιτεί το όνομα χρήστη pypi και τον τυχαίο κωδικό που δημιουργείται στην πρώτη εκκίνηση και αποθηκεύεται ως .password στον φάκελο δεδομένων της εφαρμογής — κρατήστε αυτό το αρχείο ιδιωτικό. Τα πακέτα που δεν βρίσκονται τοπικά ανακατευθύνονται στο δημόσιο PyPI, οπότε το pip μπορεί να ανακτήσει δημόσια πακέτα μέσω διαδικτύου. Απλό HTTP: μόνο σε αξιόπιστο LAN, μην το εκθέτετε ποτέ στο διαδίκτυο. Πρώτη λήψη περίπου 33 MB."
+
+[ro-ro]
+name = "PyPI Server"
+auth = "__PUBLISHER__"
+descript = "PyPI Server este un index privat de pachete Python pentru NAS-ul dvs. TerraMaster — încărcați propriile pachete și instalați-le cu pip — într-un singur container. Împachetat din imaginea oficială de container pypiserver/pypiserver (zlib/libpng și MIT). Pachetele rămân în folderul de date al aplicației; nu este necesară o bază de date externă. Oricine poate ajunge la port poate lista și descărca pachete fără autentificare, dar încărcarea necesită numele de utilizator pypi și parola aleatorie generată la prima pornire și salvată ca .password în folderul de date al aplicației — păstrați acel fișier privat. Pachetele negăsite local redirecționează către PyPI public, astfel încât pip poate obține pachete publice prin internet. HTTP simplu: numai într-un LAN de încredere, nu îl expuneți niciodată la internet. Prima descărcare de aproximativ 33 MB."
+
+[th-th]
+name = "PyPI Server"
+auth = "__PUBLISHER__"
+descript = "PyPI Server คือดัชนีแพ็กเกจ Python ส่วนตัวสำหรับ TerraMaster NAS ของคุณ — อัปโหลดแพ็กเกจของคุณเองและติดตั้งด้วย pip — ในคอนเทนเนอร์เดียว บรรจุจากอิมเมจคอนเทนเนอร์อย่างเป็นทางการ pypiserver/pypiserver (zlib/libpng และ MIT) แพ็กเกจจะอยู่ในโฟลเดอร์ข้อมูลของแอป ไม่จำเป็นต้องใช้ฐานข้อมูลภายนอก ใครก็ตามที่เข้าถึงพอร์ตได้สามารถแสดงรายการและดาวน์โหลดแพ็กเกจได้โดยไม่ต้องเข้าสู่ระบบ แต่การอัปโหลดต้องใช้ชื่อผู้ใช้ pypi และรหัสผ่านแบบสุ่มที่สร้างเมื่อเริ่มครั้งแรกและบันทึกเป็น .password ในโฟลเดอร์ข้อมูลของแอป — โปรดเก็บไฟล์นั้นไว้เป็นความลับ แพ็กเกจที่ไม่พบในเครื่องจะเปลี่ยนเส้นทางไปยัง PyPI สาธารณะ ดังนั้น pip อาจดึงแพ็กเกจสาธารณะผ่านอินเทอร์เน็ตได้ HTTP แบบธรรมดา: ใช้เฉพาะใน LAN ที่เชื่อถือได้เท่านั้น อย่าเปิดเผยสู่อินเทอร์เน็ต ดาวน์โหลดครั้งแรกประมาณ 33 MB"
+
+[vi-vn]
+name = "PyPI Server"
+auth = "__PUBLISHER__"
+descript = "PyPI Server là chỉ mục gói Python riêng cho NAS TerraMaster của bạn — tải lên các gói của riêng bạn và cài đặt chúng bằng pip — trong một vùng chứa duy nhất. Được đóng gói từ hình ảnh vùng chứa chính thức pypiserver/pypiserver (zlib/libpng và MIT). Các gói nằm trong thư mục dữ liệu của ứng dụng; không cần cơ sở dữ liệu bên ngoài. Bất kỳ ai có thể truy cập cổng đều có thể liệt kê và tải xuống các gói mà không cần đăng nhập, nhưng việc tải lên cần tên người dùng pypi và mật khẩu ngẫu nhiên được tạo khi khởi động lần đầu và lưu dưới dạng .password trong thư mục dữ liệu của ứng dụng — hãy giữ tệp đó riêng tư. Các gói không tìm thấy cục bộ sẽ chuyển hướng đến PyPI công cộng, vì vậy pip có thể lấy các gói công cộng qua internet. HTTP thuần: chỉ dùng trong LAN đáng tin cậy, không bao giờ phơi bày ra internet. Lần tải đầu tiên khoảng 33 MB."
+
+[id-id]
+name = "PyPI Server"
+auth = "__PUBLISHER__"
+descript = "PyPI Server adalah indeks paket Python pribadi untuk NAS TerraMaster Anda — unggah paket Anda sendiri dan instal dengan pip — dalam satu kontainer. Dikemas dari image kontainer resmi pypiserver/pypiserver (zlib/libpng dan MIT). Paket tetap berada di folder data aplikasi; tidak diperlukan basis data eksternal. Siapa pun yang dapat mencapai port dapat mencantumkan dan mengunduh paket tanpa masuk, tetapi mengunggah memerlukan nama pengguna pypi dan kata sandi acak yang dibuat saat pertama kali dimulai dan disimpan sebagai .password di folder data aplikasi — jaga kerahasiaan berkas itu. Paket yang tidak ditemukan secara lokal dialihkan ke PyPI publik, sehingga pip dapat mengambil paket publik melalui internet. HTTP biasa: hanya di LAN tepercaya, jangan pernah mengeksposnya ke internet. Unduhan pertama sekitar 33 MB."
+
+[ar-sa]
+name = "PyPI Server"
+auth = "__PUBLISHER__"
+descript = "PyPI Server هو فهرس حزم Python خاص لجهاز TerraMaster NAS الخاص بك — ارفع حزمك الخاصة وثبّتها باستخدام pip — في حاوية واحدة. مُعبأ من صورة الحاوية الرسمية pypiserver/pypiserver (zlib/libpng وMIT). تبقى الحزم في مجلد بيانات التطبيق؛ لا حاجة إلى قاعدة بيانات خارجية. يمكن لأي شخص يستطيع الوصول إلى المنفذ سرد الحزم وتنزيلها دون تسجيل الدخول، لكن الرفع يتطلب اسم المستخدم pypi وكلمة المرور العشوائية التي تُنشأ عند أول تشغيل وتُحفظ باسم .password في مجلد بيانات التطبيق — حافظ على خصوصية ذلك الملف. الحزم غير الموجودة محليًا تُحوَّل إلى PyPI العام، لذا قد يجلب pip حزمًا عامة عبر الإنترنت. HTTP عادي: على شبكة محلية موثوقة فقط، ولا تعرّضه للإنترنت أبدًا. التنزيل الأول حوالي 33 ميغابايت."
+
+[he-il]
+name = "PyPI Server"
+auth = "__PUBLISHER__"
+descript = "PyPI Server הוא אינדקס חבילות Python פרטי עבור ה-NAS של TerraMaster שלכם — העלו חבילות משלכם והתקינו אותן עם pip — במיכל יחיד. ארוז מתמונת המיכל הרשמית pypiserver/pypiserver (zlib/libpng ו-MIT). החבילות נשארות בתיקיית הנתונים של האפליקציה; אין צורך במסד נתונים חיצוני. כל מי שיכול להגיע לפורט יכול לרשום ולהוריד חבילות בלי להתחבר, אבל העלאה דורשת את שם המשתמש pypi ואת הסיסמה האקראית שנוצרת בהפעלה הראשונה ונשמרת בשם .password בתיקיית הנתונים של האפליקציה — שמרו על קובץ זה פרטי. חבילות שלא נמצאו מקומית מופנות ל-PyPI הציבורי, כך ש-pip עשוי להביא חבילות ציבוריות דרך האינטרנט. HTTP רגיל: רק ב-LAN מהימן, לעולם אל תחשפו לאינטרנט. ההורדה הראשונה כ-33 MB."
