@@ -11,24 +11,29 @@ services:
     image: pypiserver/pypiserver:v2.4.3
     container_name: __APP_ID__
     restart: unless-stopped
+    # V1 fix 2026-12-14: the image entrypoint drops to
+    # the unprivileged pypiserver user; made explicit
+    # here. The TOS installer chowns the data folders
+    # to this user.
+    user: "pypiserver"
+    # /data/packages is the image's declared volume
+    # and the package directory: every uploaded
+    # Python package lives here. It is mounted on
+    # its own (instead of mounting all of /data) so
+    # the image's baked-in /data/gunicorn.conf.py
+    # stays in place and the declared volume does
+    # not shadow the TOS data folder.
+    # /data/auth holds the generated upload password
+    # file (.password) and the .htpasswd file (see
+    # the entrypoint below). It is outside the
+    # package directory, so neither file is served
+    # over HTTP (verified live: 404). Mounting both
+    # folders keeps packages and the upload login
+    # across restarts and upgrades. Empty folders
+    # are safe: the wrapper creates the login on
+    # first start (verified live).
     volumes:
-      # /data/packages is the image's declared volume
-      # and the package directory: every uploaded
-      # Python package lives here. It is mounted on
-      # its own (instead of mounting all of /data) so
-      # the image's baked-in /data/gunicorn.conf.py
-      # stays in place and the declared volume does
-      # not shadow the TOS data folder.
       - /Volume1/DockerAppData/__APP_ID__/data/packages:/data/packages
-      # /data/auth holds the generated upload password
-      # file (.password) and the .htpasswd file (see
-      # the entrypoint below). It is outside the
-      # package directory, so neither file is served
-      # over HTTP (verified live: 404). Mounting both
-      # folders keeps packages and the upload login
-      # across restarts and upgrades. Empty folders
-      # are safe: the wrapper creates the login on
-      # first start (verified live).
       - /Volume1/DockerAppData/__APP_ID__/data/auth:/data/auth
     # Package index / upload port only (8080 inside
     # the container): the simple index, package
